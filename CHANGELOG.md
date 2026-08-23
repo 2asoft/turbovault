@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Table blocks expose semantic header and body cell elements for renderers, including link labels and inline styles. The new `header_inline` and `row_inline` fields are skipped by Serde, so the serialized shape is unchanged. Rust consumers constructing or exhaustively matching `ContentBlock::Table` must account for the new fields.
+
+### Fixed
+
+- Inline code inside a table link retains its label and source spelling. Quoted tables preserve inline styles through the parser's reconstruction step.
+
 ## [4.2.1] - 2026-12-07
 
 A client message or a crafted note could crash the server. This release fixes that, and changes nothing else.
